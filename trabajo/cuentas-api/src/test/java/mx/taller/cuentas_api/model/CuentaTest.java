@@ -163,6 +163,20 @@ void bloquearCuenta() {
 }
 
 
+@Test
+@DisplayName("Desbloquear una cuenta cambia su estatus a ACTIVA")
+void desbloquearCuenta() {
+    cuenta.bloquear();
+
+    cuenta.desbloquear();
+
+    assertEquals(
+        EstatusCuenta.ACTIVA,
+        cuenta.getEstatus()
+    );
+}
+
+
     private void assertSaldo(String esperado) {
         assertEquals(
             0,
