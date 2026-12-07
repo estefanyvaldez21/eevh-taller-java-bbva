@@ -2,7 +2,7 @@
 package mx.taller.cuentas_api.model;
 
 import java.math.BigDecimal;
-
+import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -32,6 +32,31 @@ class CuentaTest {
             () -> assertNull(cuenta.getId())
         );
     }
+
+
+@Test
+@DisplayName("El titular no puede estar vacío ni ser nulo")
+void titularInvalido() {
+    assertAll(
+        () -> assertThrows(
+            DatoInvalidoException.class,
+            () -> new Cuenta(
+                "1000000000",
+                "  ",
+                new BigDecimal("100.00")
+            )
+        ),
+        () -> assertThrows(
+            DatoInvalidoException.class,
+            () -> new Cuenta(
+                "1000000000",
+                null,
+                new BigDecimal("100.00")
+            )
+        )
+    );
+}
+
 
     private void assertSaldo(String esperado) {
         assertEquals(
