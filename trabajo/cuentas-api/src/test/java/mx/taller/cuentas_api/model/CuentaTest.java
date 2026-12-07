@@ -9,6 +9,7 @@ import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import mx.taller.cuentas_api.exception.CuentaBloqueadaException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -176,6 +177,19 @@ void desbloquearCuenta() {
     );
 }
 
+
+@Test
+@DisplayName("Una cuenta bloqueada no acepta abonos")
+void abonarCuentaBloqueada() {
+    cuenta.bloquear();
+
+    assertThrows(
+        CuentaBloqueadaException.class,
+        () -> cuenta.abonar(new BigDecimal("50.00"))
+    );
+
+    assertSaldo("100.00");
+}
 
     private void assertSaldo(String esperado) {
         assertEquals(
