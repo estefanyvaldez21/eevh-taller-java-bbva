@@ -205,6 +205,15 @@ void cargarCuentaBloqueada() {
     assertSaldo("100.00");
 }
 
+
+@Test
+@DisplayName("Actualizar el titular de una cuenta")
+void actualizarTitular() {
+    cuenta.actualizarTitular("María García");
+
+    assertEquals("María García", cuenta.getTitular());
+}
+
     private void assertSaldo(String esperado) {
         assertEquals(
             0,
