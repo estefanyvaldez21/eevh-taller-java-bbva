@@ -99,6 +99,14 @@ void abonarMontoInvalido() {
 }
 
 
+@Test
+@DisplayName("Cargar dinero disminuye el saldo de la cuenta")
+void cargarDisminuyeSaldo() {
+    cuenta.cargar(new BigDecimal("30.00"));
+
+    assertSaldo("70.00");
+}
+
     private void assertSaldo(String esperado) {
         assertEquals(
             0,
