@@ -1,6 +1,6 @@
 
 package mx.taller.cuentas_api.model;
-
+import mx.taller.cuentas_api.util.MontoUtil;
 import java.math.BigDecimal;
 import lombok.Getter;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
@@ -36,22 +36,12 @@ public class Cuenta {
     }
 
     public void abonar(BigDecimal monto) {
-    if (monto.compareTo(BigDecimal.ZERO) <= 0) {
-        throw new MontoInvalidoException(
-            "El monto debe ser mayor que cero"
-        );
-    }
-
+    MontoUtil.validarPositivo(monto);
     saldo = saldo.add(monto);
 }
 
 public void cargar(BigDecimal monto) {
-    if (monto.compareTo(BigDecimal.ZERO) <= 0) {
-        throw new MontoInvalidoException(
-            "El monto debe ser mayor que cero"
-        );
-    }
-
+    MontoUtil.validarPositivo(monto);
     saldo = saldo.subtract(monto);
 }
 
