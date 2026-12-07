@@ -107,6 +107,24 @@ void cargarDisminuyeSaldo() {
     assertSaldo("70.00");
 }
 
+
+@Test
+@DisplayName("Cargar cero o un monto negativo no está permitido")
+void cargarMontoInvalido() {
+    assertAll(
+        () -> assertThrows(
+            MontoInvalidoException.class,
+            () -> cuenta.cargar(new BigDecimal("0.00"))
+        ),
+        () -> assertThrows(
+            MontoInvalidoException.class,
+            () -> cuenta.cargar(new BigDecimal("-30.00"))
+        )
+    );
+
+    assertSaldo("100.00");
+}
+
     private void assertSaldo(String esperado) {
         assertEquals(
             0,
