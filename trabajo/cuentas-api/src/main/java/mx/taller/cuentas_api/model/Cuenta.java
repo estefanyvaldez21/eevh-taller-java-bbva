@@ -78,6 +78,12 @@ public void desbloquear() {
 }
 
 public void actualizarTitular(String titular) {
+    if (titular == null || titular.isBlank()) {
+        throw new DatoInvalidoException(
+            "El titular es obligatorio"
+        );
+    }
+
     this.titular = titular;
 }
 
