@@ -40,9 +40,9 @@ public Cuenta consultar(Long id) {
 }
 
     @Override
-    public List<Cuenta> listar() {
-        throw new UnsupportedOperationException("Pendiente: listar");
-    }
+public List<Cuenta> listar() {
+    return cuentaRepository.findAll();
+}
 
     @Override
     public Cuenta actualizarTitular(Long id, String titular) {
