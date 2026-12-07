@@ -80,6 +80,25 @@ void abonarIncrementaSaldo() {
     assertSaldo("150.00");
 }
 
+
+@Test
+@DisplayName("Abonar cero o un monto negativo no está permitido")
+void abonarMontoInvalido() {
+    assertAll(
+        () -> assertThrows(
+            MontoInvalidoException.class,
+            () -> cuenta.abonar(new BigDecimal("0.00"))
+        ),
+        () -> assertThrows(
+            MontoInvalidoException.class,
+            () -> cuenta.abonar(new BigDecimal("-50.00"))
+        )
+    );
+
+    assertSaldo("100.00");
+}
+
+
     private void assertSaldo(String esperado) {
         assertEquals(
             0,
