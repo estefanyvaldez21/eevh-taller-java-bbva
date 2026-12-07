@@ -1,5 +1,6 @@
 
 package mx.taller.cuentas_api.model;
+import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
 import java.math.BigDecimal;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
@@ -124,6 +125,19 @@ void cargarMontoInvalido() {
 
     assertSaldo("100.00");
 }
+
+
+@Test
+@DisplayName("Cargar más del saldo disponible no está permitido")
+void cargarSaldoInsuficiente() {
+    assertThrows(
+        SaldoInsuficienteException.class,
+        () -> cuenta.cargar(new BigDecimal("100.01"))
+    );
+
+    assertSaldo("100.00");
+}
+
 
     private void assertSaldo(String esperado) {
         assertEquals(
