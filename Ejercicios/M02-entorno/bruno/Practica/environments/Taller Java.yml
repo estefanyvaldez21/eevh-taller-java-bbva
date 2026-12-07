@@ -1,0 +1,5 @@
+name: Taller Java
+variables:
+  - name: baseUrl
+    value: https://jsonplaceholder.typicode.com
+    description: ""
