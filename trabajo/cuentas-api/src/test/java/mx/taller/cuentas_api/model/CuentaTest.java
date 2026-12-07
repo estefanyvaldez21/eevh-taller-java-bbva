@@ -3,6 +3,8 @@ package mx.taller.cuentas_api.model;
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
 import java.math.BigDecimal;
+import mx.taller.cuentas_api.enums.EstatusCuenta;
+import mx.taller.cuentas_api.enums.EstatusCuenta;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -136,6 +138,16 @@ void cargarSaldoInsuficiente() {
     );
 
     assertSaldo("100.00");
+}
+
+
+@Test
+@DisplayName("Toda cuenta nueva nace activa")
+void cuentaNuevaActiva() {
+    assertEquals(
+        EstatusCuenta.ACTIVA,
+        cuenta.getEstatus()
+    );
 }
 
 

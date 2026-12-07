@@ -1,4 +1,3 @@
-
 package mx.taller.cuentas_api.model;
 import mx.taller.cuentas_api.util.MontoUtil;
 import java.math.BigDecimal;
@@ -6,6 +5,7 @@ import lombok.Getter;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
+import mx.taller.cuentas_api.enums.EstatusCuenta;
 
 @Getter
 public class Cuenta {
@@ -51,6 +51,10 @@ public void cargar(BigDecimal monto) {
     }
 
     saldo = saldo.subtract(monto);
+}
+
+public EstatusCuenta getEstatus() {
+    return null;
 }
 
 }
