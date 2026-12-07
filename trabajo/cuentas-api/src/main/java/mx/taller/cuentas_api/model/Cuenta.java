@@ -52,16 +52,22 @@ public class Cuenta {
 }
 
     public void cargar(BigDecimal monto) {
-        MontoUtil.validarPositivo(monto);
-
-        if (monto.compareTo(saldo) > 0) {
-            throw new SaldoInsuficienteException(
-                "El saldo es insuficiente"
-            );
-        }
-
-        saldo = saldo.subtract(monto);
+    if (estatus == EstatusCuenta.BLOQUEADA) {
+        throw new CuentaBloqueadaException(
+            "La cuenta está bloqueada"
+        );
     }
+
+    MontoUtil.validarPositivo(monto);
+
+    if (monto.compareTo(saldo) > 0) {
+        throw new SaldoInsuficienteException(
+            "El saldo es insuficiente"
+        );
+    }
+
+    saldo = saldo.subtract(monto);
+}
 
     public void bloquear() {
     this.estatus = EstatusCuenta.BLOQUEADA;
