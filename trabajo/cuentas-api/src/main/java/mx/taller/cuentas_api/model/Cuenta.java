@@ -56,4 +56,8 @@ public class Cuenta {
 
         saldo = saldo.subtract(monto);
     }
+
+    public void bloquear() {
+}
+
 }

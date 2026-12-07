@@ -151,6 +151,18 @@ void cuentaNuevaActiva() {
 }
 
 
+@Test
+@DisplayName("Bloquear una cuenta cambia su estatus a BLOQUEADA")
+void bloquearCuenta() {
+    cuenta.bloquear();
+
+    assertEquals(
+        EstatusCuenta.BLOQUEADA,
+        cuenta.getEstatus()
+    );
+}
+
+
     private void assertSaldo(String esperado) {
         assertEquals(
             0,
