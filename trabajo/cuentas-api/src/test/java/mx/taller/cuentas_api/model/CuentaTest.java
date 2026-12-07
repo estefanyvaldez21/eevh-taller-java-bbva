@@ -1,6 +1,6 @@
 
 package mx.taller.cuentas_api.model;
-
+import mx.taller.cuentas_api.exception.MontoInvalidoException;
 import java.math.BigDecimal;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import org.junit.jupiter.api.BeforeEach;
@@ -57,6 +57,19 @@ void titularInvalido() {
     );
 }
 
+
+@Test
+@DisplayName("El saldo inicial no puede ser negativo")
+void saldoInicialNegativo() {
+    assertThrows(
+        MontoInvalidoException.class,
+        () -> new Cuenta(
+            "1000000000",
+            "Ana López",
+            new BigDecimal("-100.00")
+        )
+    );
+}
 
     private void assertSaldo(String esperado) {
         assertEquals(
