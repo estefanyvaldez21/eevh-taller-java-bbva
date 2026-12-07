@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 import lombok.Getter;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
+import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
 
 @Getter
 public class Cuenta {
@@ -42,6 +43,13 @@ public class Cuenta {
 
 public void cargar(BigDecimal monto) {
     MontoUtil.validarPositivo(monto);
+
+    if (monto.compareTo(saldo) > 0) {
+        throw new SaldoInsuficienteException(
+            "El saldo es insuficiente"
+        );
+    }
+
     saldo = saldo.subtract(monto);
 }
 
