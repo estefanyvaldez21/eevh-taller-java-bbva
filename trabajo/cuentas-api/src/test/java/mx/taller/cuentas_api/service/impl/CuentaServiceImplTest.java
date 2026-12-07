@@ -5,7 +5,7 @@ import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-
+import java.util.List;
 import org.mockito.Mock;
 import org.mockito.InjectMocks;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -92,6 +92,39 @@ void consultarCuentaInexistente() {
         CuentaNoEncontradaException.class,
         () -> cuentaService.consultar(99L)
     );
+}
+
+
+@Test
+@DisplayName("P4 - Listar todas las cuentas")
+void listarCuentas() {
+
+    Cuenta cuenta1 = new Cuenta(
+        "1000000000",
+        "Ana López",
+        new BigDecimal("100.00")
+    );
+
+    Cuenta cuenta2 = new Cuenta(
+        "1000000001",
+        "Carlos Pérez",
+        new BigDecimal("200.00")
+    );
+
+    cuenta1.setId(1L);
+    cuenta2.setId(2L);
+
+    when(cuentaRepository.findAll())
+        .thenReturn(List.of(cuenta1, cuenta2));
+
+    List<Cuenta> resultado = cuentaService.listar();
+
+    assertEquals(2, resultado.size());
+
+    assertSame(cuenta1, resultado.get(0));
+    assertSame(cuenta2, resultado.get(1));
+
+    verify(cuentaRepository).findAll();
 }
 
 }
