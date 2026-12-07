@@ -4,6 +4,7 @@ package mx.taller.cuentas_api.model;
 import java.math.BigDecimal;
 import lombok.Getter;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
+import mx.taller.cuentas_api.exception.MontoInvalidoException;
 
 @Getter
 public class Cuenta {
@@ -17,6 +18,12 @@ public class Cuenta {
 
         if (titular == null || titular.isBlank()) {
             throw new DatoInvalidoException("El titular es obligatorio");
+        }
+
+        if (saldoInicial.compareTo(BigDecimal.ZERO) < 0) {
+            throw new MontoInvalidoException(
+                "El saldo inicial no puede ser negativo"
+            );
         }
 
         this.numero = numero;
