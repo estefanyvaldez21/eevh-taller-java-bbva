@@ -191,6 +191,20 @@ void abonarCuentaBloqueada() {
     assertSaldo("100.00");
 }
 
+
+@Test
+@DisplayName("Una cuenta bloqueada no acepta cargos")
+void cargarCuentaBloqueada() {
+    cuenta.bloquear();
+
+    assertThrows(
+        CuentaBloqueadaException.class,
+        () -> cuenta.cargar(new BigDecimal("30.00"))
+    );
+
+    assertSaldo("100.00");
+}
+
     private void assertSaldo(String esperado) {
         assertEquals(
             0,
