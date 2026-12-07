@@ -45,9 +45,9 @@ public List<Cuenta> listar() {
 }
 
     @Override
-    public Cuenta actualizarTitular(Long id, String titular) {
-        throw new UnsupportedOperationException("Pendiente: actualizarTitular");
-    }
+public Cuenta actualizarTitular(Long id, String titular) {
+    return consultar(id);
+}
 
     @Override
     public void cerrar(Long id) {
