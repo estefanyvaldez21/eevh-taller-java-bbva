@@ -71,6 +71,15 @@ void saldoInicialNegativo() {
     );
 }
 
+
+@Test
+@DisplayName("Abonar dinero incrementa el saldo de la cuenta")
+void abonarIncrementaSaldo() {
+    cuenta.abonar(new BigDecimal("50.00"));
+
+    assertSaldo("150.00");
+}
+
     private void assertSaldo(String esperado) {
         assertEquals(
             0,
