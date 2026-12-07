@@ -1,11 +1,13 @@
+
 package mx.taller.cuentas_api.model;
-import mx.taller.cuentas_api.util.MontoUtil;
+
 import java.math.BigDecimal;
 import lombok.Getter;
+import mx.taller.cuentas_api.enums.EstatusCuenta;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
-import mx.taller.cuentas_api.enums.EstatusCuenta;
+import mx.taller.cuentas_api.util.MontoUtil;
 
 @Getter
 public class Cuenta {
@@ -14,6 +16,7 @@ public class Cuenta {
     private final String numero;
     private final String titular;
     private BigDecimal saldo;
+    private EstatusCuenta estatus;
 
     public Cuenta(String numero, String titular, BigDecimal saldoInicial) {
 
@@ -30,6 +33,7 @@ public class Cuenta {
         this.numero = numero;
         this.titular = titular;
         this.saldo = saldoInicial;
+        this.estatus = EstatusCuenta.ACTIVA;
     }
 
     public void setId(Long id) {
@@ -37,24 +41,19 @@ public class Cuenta {
     }
 
     public void abonar(BigDecimal monto) {
-    MontoUtil.validarPositivo(monto);
-    saldo = saldo.add(monto);
-}
-
-public void cargar(BigDecimal monto) {
-    MontoUtil.validarPositivo(monto);
-
-    if (monto.compareTo(saldo) > 0) {
-        throw new SaldoInsuficienteException(
-            "El saldo es insuficiente"
-        );
+        MontoUtil.validarPositivo(monto);
+        saldo = saldo.add(monto);
     }
 
-    saldo = saldo.subtract(monto);
-}
+    public void cargar(BigDecimal monto) {
+        MontoUtil.validarPositivo(monto);
 
-public EstatusCuenta getEstatus() {
-    return null;
-}
+        if (monto.compareTo(saldo) > 0) {
+            throw new SaldoInsuficienteException(
+                "El saldo es insuficiente"
+            );
+        }
 
+        saldo = saldo.subtract(monto);
+    }
 }
