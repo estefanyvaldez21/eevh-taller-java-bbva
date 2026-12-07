@@ -1,5 +1,5 @@
 package mx.taller.cuentas_api.service.impl;
-
+import mx.taller.cuentas_api.exception.CuentaNoEncontradaException;
 import java.math.BigDecimal;
 import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
@@ -78,6 +78,20 @@ void consultarCuentaExistente() {
     Cuenta resultado = cuentaService.consultar(1L);
 
     assertSame(cuenta, resultado);
+}
+
+
+@Test
+@DisplayName("P3 - Consultar una cuenta inexistente lanza excepcion")
+void consultarCuentaInexistente() {
+
+    when(cuentaRepository.findById(99L))
+        .thenReturn(Optional.empty());
+
+    assertThrows(
+        CuentaNoEncontradaException.class,
+        () -> cuentaService.consultar(99L)
+    );
 }
 
 }
