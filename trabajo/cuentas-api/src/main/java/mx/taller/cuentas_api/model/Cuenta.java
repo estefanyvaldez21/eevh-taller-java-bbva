@@ -46,6 +46,7 @@ public class Cuenta {
 }
 
 public void cargar(BigDecimal monto) {
+    saldo = saldo.subtract(monto);
 }
 
 }
