@@ -214,6 +214,32 @@ void actualizarTitular() {
     assertEquals("María García", cuenta.getTitular());
 }
 
+
+@Test
+@DisplayName("Actualizar con un titular invalido no esta permitido")
+void actualizarTitularInvalido() {
+
+    assertAll(
+        () -> assertThrows(
+            DatoInvalidoException.class,
+            () -> cuenta.actualizarTitular(null)
+        ),
+
+        () -> assertThrows(
+            DatoInvalidoException.class,
+            () -> cuenta.actualizarTitular("")
+        ),
+
+        () -> assertThrows(
+            DatoInvalidoException.class,
+            () -> cuenta.actualizarTitular("   ")
+        )
+    );
+
+    assertEquals("Ana López", cuenta.getTitular());
+}
+
+
     private void assertSaldo(String esperado) {
         assertEquals(
             0,
