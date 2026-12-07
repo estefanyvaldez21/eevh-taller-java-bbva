@@ -14,7 +14,7 @@ public class Cuenta {
 
     private Long id;
     private final String numero;
-    private final String titular;
+    private String titular;
     private BigDecimal saldo;
     private EstatusCuenta estatus;
 
@@ -78,6 +78,7 @@ public void desbloquear() {
 }
 
 public void actualizarTitular(String titular) {
+    this.titular = titular;
 }
 
 }
