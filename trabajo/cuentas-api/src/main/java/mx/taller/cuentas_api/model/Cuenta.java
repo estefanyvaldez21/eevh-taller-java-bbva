@@ -46,6 +46,12 @@ public class Cuenta {
 }
 
 public void cargar(BigDecimal monto) {
+    if (monto.compareTo(BigDecimal.ZERO) <= 0) {
+        throw new MontoInvalidoException(
+            "El monto debe ser mayor que cero"
+        );
+    }
+
     saldo = saldo.subtract(monto);
 }
 
