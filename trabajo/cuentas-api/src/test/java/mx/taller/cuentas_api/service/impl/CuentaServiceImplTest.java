@@ -127,4 +127,25 @@ void listarCuentas() {
     verify(cuentaRepository).findAll();
 }
 
+
+@Test
+@DisplayName("P5 - Actualizar una cuenta inexistente lanza excepcion")
+void actualizarCuentaInexistente() {
+
+    when(cuentaRepository.findById(99L))
+        .thenReturn(Optional.empty());
+
+    assertThrows(
+        CuentaNoEncontradaException.class,
+        () -> cuentaService.actualizarTitular(
+            99L,
+            "María García"
+        )
+    );
+
+    verify(cuentaRepository, never())
+        .save(any(Cuenta.class));
+}
+
+
 }
