@@ -58,6 +58,7 @@ public class Cuenta {
     }
 
     public void bloquear() {
+    this.estatus = EstatusCuenta.BLOQUEADA;
 }
 
 }
