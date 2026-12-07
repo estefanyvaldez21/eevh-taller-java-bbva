@@ -1,0 +1,17 @@
+
+# Maven
+target/
+
+# Java
+*.class
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+*.iml
+
+# Credenciales
+.env
+.env.*
