@@ -177,4 +177,21 @@ void actualizarCuentaExistente() {
     verify(cuentaRepository).save(cuenta);
 }
 
+
+@Test
+@DisplayName("P7 - Cerrar una cuenta inexistente lanza excepcion")
+void cerrarCuentaInexistente() {
+
+    when(cuentaRepository.findById(99L))
+        .thenReturn(Optional.empty());
+
+    assertThrows(
+        CuentaNoEncontradaException.class,
+        () -> cuentaService.cerrar(99L)
+    );
+
+    verify(cuentaRepository, never())
+        .deleteById(anyLong());
+}
+
 }
