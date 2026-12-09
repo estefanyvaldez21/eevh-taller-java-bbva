@@ -1,6 +1,6 @@
 
 package mx.taller.cuentas_api.resource;
-
+import jakarta.ws.rs.PUT;
 import org.springframework.stereotype.Component;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.GET;
@@ -51,6 +51,21 @@ public Response abrir(CuentaRequestDto dto) {
     )
     .entity(cuenta)
     .build();
+}
+
+
+@PUT
+@Path("/{id}")
+public Response actualizarTitular(
+        @PathParam("id") Long id,
+        CuentaRequestDto dto) {
+
+    Cuenta cuenta = cuentaService.actualizarTitular(
+        id,
+        dto.getTitular()
+    );
+
+    return Response.ok(cuenta).build();
 }
 
 }
