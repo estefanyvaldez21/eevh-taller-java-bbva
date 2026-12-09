@@ -242,4 +242,37 @@ void cerrarCuentaConSaldo() {
 }
 
 
+@Test
+@DisplayName("P10 - Propagar fallo del repositorio al cerrar cuenta")
+void cerrarCuentaFalloRepositorio() {
+
+    Cuenta cuenta = new Cuenta(
+        "1000000000",
+        "Ana López",
+        BigDecimal.ZERO
+    );
+
+    cuenta.setId(1L);
+
+    when(cuentaRepository.findById(1L))
+        .thenReturn(Optional.of(cuenta));
+
+    RuntimeException fallo =
+        new RuntimeException("Fallo del repositorio");
+
+    doThrow(fallo)
+        .when(cuentaRepository)
+        .deleteById(1L);
+
+    RuntimeException resultado = assertThrows(
+        RuntimeException.class,
+        () -> cuentaService.cerrar(1L)
+    );
+
+    assertSame(fallo, resultado);
+
+    verify(cuentaRepository).deleteById(1L);
+}
+
+
 }
