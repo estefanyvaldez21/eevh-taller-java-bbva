@@ -147,5 +147,34 @@ void actualizarCuentaInexistente() {
         .save(any(Cuenta.class));
 }
 
+@Test
+@DisplayName("P6 - Actualizar el titular de una cuenta y guardar")
+void actualizarCuentaExistente() {
+
+    Cuenta cuenta = new Cuenta(
+        "1000000000",
+        "Ana López",
+        new BigDecimal("100.00")
+    );
+
+    cuenta.setId(1L);
+
+    when(cuentaRepository.findById(1L))
+        .thenReturn(Optional.of(cuenta));
+
+    when(cuentaRepository.save(any(Cuenta.class)))
+        .thenAnswer(invocacion -> invocacion.getArgument(0));
+
+    Cuenta resultado = cuentaService.actualizarTitular(
+        1L,
+        "María García"
+    );
+
+    assertEquals("María García", resultado.getTitular());
+
+    assertSame(cuenta, resultado);
+
+    verify(cuentaRepository).save(cuenta);
+}
 
 }
