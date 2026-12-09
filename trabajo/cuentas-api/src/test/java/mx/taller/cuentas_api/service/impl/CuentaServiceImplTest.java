@@ -194,4 +194,26 @@ void cerrarCuentaInexistente() {
         .deleteById(anyLong());
 }
 
+
+@Test
+@DisplayName("P8 - Cerrar una cuenta sin saldo")
+void cerrarCuentaSinSaldo() {
+
+    Cuenta cuenta = new Cuenta(
+        "1000000000",
+        "Ana López",
+        BigDecimal.ZERO
+    );
+
+    cuenta.setId(1L);
+
+    when(cuentaRepository.findById(1L))
+        .thenReturn(Optional.of(cuenta));
+
+    cuentaService.cerrar(1L);
+
+    verify(cuentaRepository, times(1))
+        .deleteById(1L);
+}
+
 }
