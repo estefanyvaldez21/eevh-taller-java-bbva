@@ -14,6 +14,7 @@ import java.net.URI;
 import mx.taller.cuentas_api.dto.CuentaRequestDto;
 import mx.taller.cuentas_api.model.Cuenta;
 import mx.taller.cuentas_api.service.CuentaService;
+import jakarta.ws.rs.DELETE;
 
 @Component
 @Path("/cuentas")
@@ -66,6 +67,15 @@ public Response actualizarTitular(
     );
 
     return Response.ok(cuenta).build();
+}
+
+@DELETE
+@Path("/{id}")
+public Response cerrar(@PathParam("id") Long id) {
+
+    cuentaService.cerrar(id);
+
+    return Response.noContent().build();
 }
 
 }
