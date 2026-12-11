@@ -1,0 +1,407 @@
+{
+  "info": {
+    "name": "cuentas-api",
+    "description": "Colección del taller Java Full Practice. Variable baseUrl = http://localhost:8081. Autenticación básica a nivel de colección (taller / taller123, solo para práctica): cada petición la hereda, salvo la 13 y la 14, que prueban el 401. Los ids dependen del orden: después de reiniciar la aplicación, envía las peticiones en orden, de la 01 a la 14.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 Listar cuentas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/cuentas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cuentas"
+          ]
+        },
+        "description": "Espera: 200 y un arreglo JSON (vacío al arrancar)"
+      },
+      "response": []
+    },
+    {
+      "name": "02 Abrir cuenta con saldo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/cuentas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cuentas"
+          ]
+        },
+        "description": "Espera: 201, cabecera Location .../cuentas/1 y la cuenta en el cuerpo",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titular\": \"Ana López\",\n  \"saldoInicial\": 100.00\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "03 Abrir cuenta sin saldo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/cuentas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cuentas"
+          ]
+        },
+        "description": "Espera: 201 y Location .../cuentas/2",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titular\": \"Bea Ruiz\",\n  \"saldoInicial\": 0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "04 Abrir con titular vacío",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/cuentas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cuentas"
+          ]
+        },
+        "description": "Espera: 400 y { \"codigo\": \"DATO_INVALIDO\", ... }",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titular\": \"\",\n  \"saldoInicial\": 50\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "05 Consultar cuenta 1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/cuentas/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cuentas",
+            "1"
+          ]
+        },
+        "description": "Espera: 200 y la cuenta 1"
+      },
+      "response": []
+    },
+    {
+      "name": "06 Consultar cuenta inexistente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/cuentas/99",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cuentas",
+            "99"
+          ]
+        },
+        "description": "Espera: 404 y { \"codigo\": \"NO_ENCONTRADO\", ... }"
+      },
+      "response": []
+    },
+    {
+      "name": "07 Actualizar titular",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/cuentas/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cuentas",
+            "1"
+          ]
+        },
+        "description": "Espera: 200 y la cuenta con el titular nuevo",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titular\": \"Ana María López\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "08 Actualizar con titular vacío",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/cuentas/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cuentas",
+            "1"
+          ]
+        },
+        "description": "Espera: 400 y { \"codigo\": \"DATO_INVALIDO\", ... }",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titular\": \"  \"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "09 Actualizar cuenta inexistente",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/cuentas/99",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cuentas",
+            "99"
+          ]
+        },
+        "description": "Espera: 404 y { \"codigo\": \"NO_ENCONTRADO\", ... }",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titular\": \"Ana María López\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "10 Cerrar cuenta con saldo",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/cuentas/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cuentas",
+            "1"
+          ]
+        },
+        "description": "Espera: 409 y { \"codigo\": \"CUENTA_CON_SALDO\", ... }"
+      },
+      "response": []
+    },
+    {
+      "name": "11 Cerrar cuenta sin saldo",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/cuentas/2",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cuentas",
+            "2"
+          ]
+        },
+        "description": "Espera: 204, sin cuerpo"
+      },
+      "response": []
+    },
+    {
+      "name": "12 Cerrar cuenta inexistente",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/cuentas/99",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cuentas",
+            "99"
+          ]
+        },
+        "description": "Espera: 404 y { \"codigo\": \"NO_ENCONTRADO\", ... }"
+      },
+      "response": []
+    },
+    {
+      "name": "13 Listar sin credenciales",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/cuentas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cuentas"
+          ]
+        },
+        "description": "Espera: 401 (página HTML) y la cabecera WWW-Authenticate: Basic. Esta petición no hereda la autenticación de la colección"
+      },
+      "response": []
+    },
+    {
+      "name": "14 Abrir con contraseña incorrecta",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "otra",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "taller",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/cuentas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cuentas"
+          ]
+        },
+        "description": "Espera: 401. La contraseña no coincide con la de application.properties; la cuenta no se crea",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titular\": \"Carla Díaz\",\n  \"saldoInicial\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "password",
+        "value": "taller123",
+        "type": "string"
+      },
+      {
+        "key": "username",
+        "value": "taller",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8081",
+      "type": "string"
+    }
+  ]
+}
