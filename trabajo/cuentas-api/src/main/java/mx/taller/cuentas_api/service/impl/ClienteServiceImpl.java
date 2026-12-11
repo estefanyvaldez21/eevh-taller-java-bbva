@@ -26,11 +26,7 @@ public class ClienteServiceImpl implements ClienteService {
     @Override
     public Cliente crear(String nombre, String correo) {
 
-        if (correo == null || !correo.contains("@")) {
-            throw new DatoInvalidoException(
-                "El correo debe contener @"
-            );
-        }
+        validarCorreo(correo);
 
         if (clienteRepository.existsByCorreo(correo)) {
             throw new CorreoDuplicadoException(correo);
@@ -60,11 +56,7 @@ public class ClienteServiceImpl implements ClienteService {
 
         Cliente cliente = buscarPorId(id);
 
-        if (correo == null || !correo.contains("@")) {
-            throw new DatoInvalidoException(
-                "El correo debe contener @"
-            );
-        }
+        validarCorreo(correo);
 
         if (!correo.equals(cliente.getCorreo())
                 && clienteRepository.existsByCorreo(correo)) {
@@ -80,5 +72,12 @@ public class ClienteServiceImpl implements ClienteService {
     public void eliminar(Long id) {
         buscarPorId(id);
         clienteRepository.deleteById(id);
+    }
+    private void validarCorreo(String correo) {
+        if (correo == null || !correo.contains("@")) {
+            throw new DatoInvalidoException(
+                "El correo debe contener @"
+            );
+        }
     }
 }
