@@ -1,477 +1,545 @@
 {
   "info": {
-    "name": "cuentas-api",
-    "description": "Colección del taller Java Full Practice. Variable baseUrl = http://localhost:8081. Los ids dependen del orden: después de reiniciar la aplicación, envía las peticiones en orden, de la 01 a la 12.",
+    "name": "cuentas-api-examen ",
+    "description": "Taller Java Full Practice y proyecto final Cliente. Reiniciar Spring Boot antes de ejecutar las 24 peticiones en orden. Base de datos H2 en memoria y Basic Auth de practica.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
-      "name": "01 Listar cuentas",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Accept",
-            "value": "application/json",
-            "description": "application/json",
-            "disabled": false,
-            "type": "default"
-          }
-        ],
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8081/cuentas",
-          "protocol": "http",
-          "host": [
-            "localhost:8081"
-          ],
-          "path": [
-            "cuentas"
-          ],
-          "query": [],
-          "variable": []
-        }
-      }
-    },
-    {
-      "name": "06 Consultar cuenta inexistente",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8081/cuentas/99",
-          "protocol": "http",
-          "host": [
-            "localhost:8081"
-          ],
-          "path": [
-            "cuentas",
-            "99"
-          ],
-          "query": [],
-          "variable": []
-        }
-      }
-    },
-    {
-      "name": "02 Abrir cuenta con saldo",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Accept",
-            "value": "application/json",
-            "description": "",
-            "disabled": false,
-            "type": "default"
+      "name": "Proyecto final - Clientes CRUD",
+      "item": [
+        {
+          "name": "15 Listar clientes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "description": "HTTP esperado: 200",
+            "url": {
+              "raw": "{{baseUrl}}/clientes",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes"
+              ],
+              "query": [],
+              "variable": []
+            }
           },
-          {
-            "key": "Content-Type",
-            "value": "application/json",
-            "description": "",
-            "disabled": false,
-            "type": "default"
-          }
-        ],
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8081/cuentas",
-          "protocol": "http",
-          "host": [
-            "localhost:8081"
-          ],
-          "path": [
-            "cuentas"
-          ],
-          "query": [],
-          "variable": []
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"titular\": \"Ana López\",\n  \"saldoInicial\": 100.00\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
-    },
-    {
-      "name": "03 Listar cuentas con datos",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8081/cuentas",
-          "protocol": "http",
-          "host": [
-            "localhost:8081"
-          ],
-          "path": [
-            "cuentas"
-          ],
-          "query": [],
-          "variable": []
-        }
-      }
-    },
-    {
-      "name": "04 Consultar cuenta existente",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8081/cuentas/2",
-          "protocol": "http",
-          "host": [
-            "localhost:8081"
-          ],
-          "path": [
-            "cuentas",
-            "2"
-          ],
-          "query": [],
-          "variable": []
-        }
-      }
-    },
-    {
-      "name": "05 Abrir cuenta con titular inválido",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8081/cuentas",
-          "protocol": "http",
-          "host": [
-            "localhost:8081"
-          ],
-          "path": [
-            "cuentas"
-          ],
-          "query": [],
-          "variable": []
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"titular\": \"\",\n  \"saldoInicial\": 100.00\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
-    },
-    {
-      "name": "POST Saldo inicial negativo",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8081/cuentas",
-          "protocol": "http",
-          "host": [
-            "localhost:8081"
-          ],
-          "path": [
-            "cuentas"
-          ],
-          "query": [],
-          "variable": []
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"titular\": \"Ana López\",\n  \"saldoInicial\": -100.00\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
-    },
-    {
-      "name": "07 Actualizar titular ",
-      "request": {
-        "method": "PUT",
-        "header": [],
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8081/cuentas/1",
-          "protocol": "http",
-          "host": [
-            "localhost:8081"
-          ],
-          "path": [
-            "cuentas",
-            "1"
-          ],
-          "query": [],
-          "variable": []
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"titular\": \"María García\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
-    },
-    {
-      "name": "08 Actualizar titular inválido",
-      "request": {
-        "method": "PUT",
-        "header": [],
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8081/cuentas/1",
-          "protocol": "http",
-          "host": [
-            "localhost:8081"
-          ],
-          "path": [
-            "cuentas",
-            "1"
-          ],
-          "query": [],
-          "variable": []
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"titular\": \"\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
-    },
-    {
-      "name": "09 Actualizar cuenta inexistente",
-      "request": {
-        "method": "PUT",
-        "header": [],
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8081/cuentas/99",
-          "protocol": "http",
-          "host": [
-            "localhost:8081"
-          ],
-          "path": [
-            "cuentas",
-            "99"
-          ],
-          "query": [],
-          "variable": []
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"titular\": \"María García\"\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
-    },
-    {
-      "name": "10 Cerrar cuenta con saldo",
-      "request": {
-        "method": "DELETE",
-        "header": [],
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8081/cuentas/1",
-          "protocol": "http",
-          "host": [
-            "localhost:8081"
-          ],
-          "path": [
-            "cuentas",
-            "1"
-          ],
-          "query": [],
-          "variable": []
-        }
-      }
-    },
-    {
-      "name": "11 Cerrar cuenta inexistente",
-      "request": {
-        "method": "DELETE",
-        "header": [],
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8081/cuentas/99",
-          "protocol": "http",
-          "host": [
-            "localhost:8081"
-          ],
-          "path": [
-            "cuentas",
-            "99"
-          ],
-          "query": [],
-          "variable": []
-        }
-      }
-    },
-    {
-      "name": "03 Abrir cuenta sin saldo",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8081/cuentas",
-          "protocol": "http",
-          "host": [
-            "localhost:8081"
-          ],
-          "path": [
-            "cuentas"
-          ],
-          "query": [],
-          "variable": []
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"titular\": \"Bea Ruiz\",\n  \"saldoInicial\": 0\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
-    },
-    {
-      "name": "06 Consultar cuenta inexistente",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8081/cuentas/99",
-          "protocol": "http",
-          "host": [
-            "localhost:8081"
-          ],
-          "path": [
-            "cuentas",
-            "99"
-          ],
-          "query": [],
-          "variable": []
-        }
-      }
-    },
-    {
-      "name": "12 Cerrar cuenta sin saldo",
-      "request": {
-        "method": "DELETE",
-        "header": [],
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8081/cuentas/2",
-          "protocol": "http",
-          "host": [
-            "localhost:8081"
-          ],
-          "path": [
-            "cuentas",
-            "2"
-          ],
-          "query": [],
-          "variable": []
-        }
-      }
-    },
-    {
-      "name": "13 Listar sin credenciales",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "auth": {
-          "type": "noauth"
-        },
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8081/cuentas",
-          "protocol": "http",
-          "host": [
-            "localhost:8081"
-          ],
-          "path": [
-            "cuentas"
-          ],
-          "query": [],
-          "variable": []
-        }
-      }
-    },
-    {
-      "name": "14 Abrir con contraseña incorrecta",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "auth": {
-          "type": "basic",
-          "basic": [
+          "event": [
             {
-              "key": "password",
-              "value": "INCORRECTA",
-              "type": "string"
-            },
-            {
-              "key": "username",
-              "value": "taller",
-              "type": "string"
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});"
+                ]
+              }
             }
           ]
         },
-        "description": "",
-        "url": {
-          "raw": "http://localhost:8081/cuentas",
-          "protocol": "http",
-          "host": [
-            "localhost:8081"
-          ],
-          "path": [
-            "cuentas"
-          ],
-          "query": [],
-          "variable": []
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"titular\": \"Ana López\",\n  \"saldoInicial\": 100.00\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "16 Crear cliente valido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "description": "HTTP esperado: 201",
+            "url": {
+              "raw": "{{baseUrl}}/clientes",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Ana Lopez\",\n  \"correo\": \"ana@ejemplo.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(201);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 201) {",
+                  "    pm.variables.set(\"clienteId\", pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "17 Consultar cliente existente",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "description": "HTTP esperado: 200",
+            "url": {
+              "raw": "{{baseUrl}}/clientes/{{clienteId}}",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes",
+                "{{clienteId}}"
+              ],
+              "query": [],
+              "variable": []
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "18 Crear con correo invalido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "description": "HTTP esperado: 400",
+            "url": {
+              "raw": "{{baseUrl}}/clientes",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Cliente prueba\",\n  \"correo\": \"sin-arroba\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "pm.test(\"HTTP 400\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "19 Crear con correo duplicado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "description": "HTTP esperado: 409",
+            "url": {
+              "raw": "{{baseUrl}}/clientes",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Otro cliente\",\n  \"correo\": \"ana@ejemplo.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "pm.test(\"HTTP 409\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(409);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "20 Consultar cliente inexistente",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "description": "HTTP esperado: 404",
+            "url": {
+              "raw": "{{baseUrl}}/clientes/99",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes",
+                "99"
+              ],
+              "query": [],
+              "variable": []
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "pm.test(\"HTTP 404\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "21 Actualizar cliente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "description": "HTTP esperado: 200",
+            "url": {
+              "raw": "{{baseUrl}}/clientes/{{clienteId}}",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes",
+                "{{clienteId}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Ana Actualizada\",\n  \"correo\": \"ana@ejemplo.com\",\n  \"activo\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "22 Actualizar cliente inexistente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "description": "HTTP esperado: 404",
+            "url": {
+              "raw": "{{baseUrl}}/clientes/99",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes",
+                "99"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Cliente prueba\",\n  \"correo\": \"prueba@ejemplo.com\",\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "pm.test(\"HTTP 404\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "23 Eliminar cliente",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "description": "HTTP esperado: 204",
+            "url": {
+              "raw": "{{baseUrl}}/clientes/{{clienteId}}",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes",
+                "{{clienteId}}"
+              ],
+              "query": [],
+              "variable": []
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "pm.test(\"HTTP 204\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(204);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "24 Eliminar cliente inexistente",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "description": "",
+                "disabled": false,
+                "type": "default"
+              }
+            ],
+            "description": "HTTP esperado: 404",
+            "url": {
+              "raw": "{{baseUrl}}/clientes/{{clienteId}}",
+              "protocol": "",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes",
+                "{{clienteId}}"
+              ],
+              "query": [],
+              "variable": []
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {},
+                "exec": [
+                  "pm.test(\"HTTP 404\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
         }
-      }
+      ]
     }
   ],
   "variable": [
     {
       "key": "baseUrl",
       "value": "http://localhost:8081",
+      "type": "default"
+    },
+    {
+      "key": "clienteId",
+      "value": "",
       "type": "default"
     }
   ],
