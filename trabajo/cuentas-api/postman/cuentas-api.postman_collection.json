@@ -9,7 +9,15 @@
       "name": "01 Listar cuentas",
       "request": {
         "method": "GET",
-        "header": [],
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "description": "application/json",
+            "disabled": false,
+            "type": "default"
+          }
+        ],
         "description": "",
         "url": {
           "raw": "http://localhost:8081/cuentas",
@@ -50,7 +58,22 @@
       "name": "02 Abrir cuenta con saldo",
       "request": {
         "method": "POST",
-        "header": [],
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "description": "",
+            "disabled": false,
+            "type": "default"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "description": "",
+            "disabled": false,
+            "type": "default"
+          }
+        ],
         "description": "",
         "url": {
           "raw": "http://localhost:8081/cuentas",
@@ -66,7 +89,7 @@
         },
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"titular\": \"Ana López\",\n  \"saldoInicial\": 100.00\n}\n",
+          "raw": "{\n  \"titular\": \"Ana López\",\n  \"saldoInicial\": 100.00\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -376,6 +399,73 @@
           "variable": []
         }
       }
+    },
+    {
+      "name": "13 Listar sin credenciales",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "noauth"
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:8081/cuentas",
+          "protocol": "http",
+          "host": [
+            "localhost:8081"
+          ],
+          "path": [
+            "cuentas"
+          ],
+          "query": [],
+          "variable": []
+        }
+      }
+    },
+    {
+      "name": "14 Abrir con contraseña incorrecta",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "INCORRECTA",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "taller",
+              "type": "string"
+            }
+          ]
+        },
+        "description": "",
+        "url": {
+          "raw": "http://localhost:8081/cuentas",
+          "protocol": "http",
+          "host": [
+            "localhost:8081"
+          ],
+          "path": [
+            "cuentas"
+          ],
+          "query": [],
+          "variable": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titular\": \"Ana López\",\n  \"saldoInicial\": 100.00\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
     }
   ],
   "variable": [
@@ -384,5 +474,20 @@
       "value": "http://localhost:8081",
       "type": "default"
     }
-  ]
+  ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "password",
+        "value": "taller123",
+        "type": "string"
+      },
+      {
+        "key": "username",
+        "value": "taller",
+        "type": "string"
+      }
+    ]
+  }
 }
