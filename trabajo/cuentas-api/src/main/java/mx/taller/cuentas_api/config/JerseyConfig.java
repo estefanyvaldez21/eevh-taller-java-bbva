@@ -1,10 +1,10 @@
 
 package mx.taller.cuentas_api.config;
-import mx.taller.cuentas_api.mapper.ReglaNegocioExceptionMapper;
+import mx.taller.cuentas_api.exception.mapper.ReglaNegocioExceptionMapper;
 import org.glassfish.jersey.server.ResourceConfig;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import mx.taller.cuentas_api.mapper.RecursoNoEncontradoExceptionMapper;
+import mx.taller.cuentas_api.exception.mapper.RecursoNoEncontradoExceptionMapper;
 import mx.taller.cuentas_api.resource.CuentaResource;
 
 @Configuration

@@ -1,5 +1,5 @@
 
-package mx.taller.cuentas_api.mapper;
+package mx.taller.cuentas_api.exception.mapper;
 
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;

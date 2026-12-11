@@ -1,5 +1,5 @@
 
-package mx.taller.cuentas_api.mapper;
+package mx.taller.cuentas_api.exception.mapper;
 
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
@@ -16,10 +16,12 @@ public class RecursoNoEncontradoExceptionMapper
     @Override
     public Response toResponse(RecursoNoEncontradoException ex) {
 
-        ErrorDto error = new ErrorDto(
-            ErrorDto.codigoDe(ex),
-            ex.getMessage()
-        );
+        
+ErrorDto error = new ErrorDto(
+    "NO_ENCONTRADO",
+    ex.getMessage()
+);
+
 
         return Response.status(Response.Status.NOT_FOUND)
             .type(MediaType.APPLICATION_JSON)
